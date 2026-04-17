@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - VillaBook</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .logout-btn, .bookings-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover, .bookings-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .bookings-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .bookings-container h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .booking-card h3 {
+            color: #667eea;
+            margin: 0 0 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        .booking-detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            color: #555;
+        }
+
+        .booking-detail strong {
+            color: #333;
+            min-width: 150px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #999;
+            padding: 3rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .empty-message p {
+            margin: 0.5rem 0;
+        }
+
+        .empty-message a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .empty-message a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Villa<span>Book</span></div>
+            <div class="user-section">
+                <span class="user-name">Welcome, {{ current_user.username }}!</span>
+                <a href="/index" class="bookings-btn">Home</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>📋 My Bookings</h1>
+            <p>View and manage your villa bookings</p>
+        </section>
+
+        <div class="bookings-container">
+            {% if bookings %}
+                {% for booking in bookings %}
+                    <div class="booking-card">
+                        <h3>{{ booking.villa }}</h3>
+                        <div class="booking-detail">
+                            <strong>Guest Name:</strong>
+                            <span>{{ booking.name }}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <strong>Check-in Date:</strong>
+                            <span>{{ booking.check_in_date }}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <strong>Check-out Date:</strong>
+                            <span>{{ booking.check_out_date }}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <strong>Booking Date:</strong>
+                            <span>{{ booking.booking_date }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-message">
+                    <p>📭 You haven't made any bookings yet!</p>
+                    <p><a href="/index">Browse villas and make your first booking</a></p>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

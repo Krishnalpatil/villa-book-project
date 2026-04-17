@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain Villas - VillaBook</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .logout-btn, .bookings-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover, .bookings-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Villa<span>Book</span></div>
+            <div class="user-section">
+                <span class="user-name">Welcome, {{ current_user.username }}!</span>
+                <a href="/my_bookings" class="bookings-btn">My Bookings</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>⛰️ Mountain Villas Collection</h1>
+            <p>Discover our exclusive collection of scenic mountain villas</p>
+        </section>
+
+        <div style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+            <a href="/index" class="back-btn">← Back to Home</a>
+        </div>
+
+        <section class="villas">
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1518156677180-95a2893f3e9f" alt="Pinecrest Villa">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Pinecrest Villa</h2>
+                    <p class="villa-price">₹5,500/day</p>
+                    <p class="villa-description">Nestled among pine trees with fresh mountain air, scenic views, and peaceful surroundings. Perfect for nature lovers.</p>
+                    <a href="/book?villa=Pinecrest Villa" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://i.pinimg.com/originals/f6/b7/3a/f6b73a72d024252afb61e1a86200abf8.jpg" alt="Whispering Pines Retreat">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Whispering Pines Retreat</h2>
+                    <p class="villa-price">₹6,500/day</p>
+                    <p class="villa-description">Tranquil mountain retreat surrounded by whispering pine forests, stunning vistas, and complete serenity for relaxation.</p>
+                    <a href="/book?villa=Whispering Pines Retreat" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://img.freepik.com/premium-photo/photo-stunning-modern-villa-built-into-side-mountain-with-walkway-leading-up_822108-5796.jpg?w=2000" alt="Cedar Valley Villa">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Cedar Valley Villa</h2>
+                    <p class="villa-price">₹6,000/day</p>
+                    <p class="villa-description">Elegant villa in a serene cedar valley with breathtaking mountain views, modern amenities, and natural beauty.</p>
+                    <a href="/book?villa=Cedar Valley Villa" class="btn">Book Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

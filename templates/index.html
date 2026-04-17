@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Booking - Luxury Stays</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .logout-btn, .bookings-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover, .bookings-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Villa<span>Book</span></div>
+            <div class="user-section">
+                <span class="user-name">Welcome, {{ current_user.username }}!</span>
+                <a href="/my_bookings" class="bookings-btn">My Bookings</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>🏡 Discover Luxury Villas</h1>
+            <p>Experience unparalleled comfort and breathtaking views in our premium villa collection</p>
+        </section>
+
+        <section class="villas">
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" alt="Luxury Villa">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Luxury Villa</h2>
+                    <p class="villa-price">₹5,000/day</p>
+                    <p class="villa-description">Indulge in opulent living with modern amenities, spacious rooms, and stunning architecture. Perfect for special occasions.</p>
+                    <a href="/luxury_villas" class="btn">View Villas</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" alt="Beach Villa">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Beach Villa</h2>
+                    <p class="villa-price">₹8,000/day</p>
+                    <p class="villa-description">Wake up to the sound of waves in this serene beachfront paradise. Enjoy private access to pristine beaches.</p>
+                    <a href="/beach_villas" class="btn">View Villas</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://th.bing.com/th/id/OIP.QqMmiVJXDiVI0SmGCwWBIgHaEO?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mountain Villa">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Mountain Villa</h2>
+                    <p class="villa-price">₹6,500/day</p>
+                    <p class="villa-description">Escape to the peaceful mountains with breathtaking views and fresh air. Ideal for nature lovers and tranquility seekers.</p>
+                    <a href="/mountain_villas" class="btn">View Villas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

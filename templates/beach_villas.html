@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beach Villas - VillaBook</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .logout-btn, .bookings-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover, .bookings-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Villa<span>Book</span></div>
+            <div class="user-section">
+                <span class="user-name">Welcome, {{ current_user.username }}!</span>
+                <a href="/my_bookings" class="bookings-btn">My Bookings</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>🏖️ Beach Villas Collection</h1>
+            <p>Discover our exclusive collection of beachfront villas</p>
+        </section>
+
+        <div style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+            <a href="/index" class="back-btn">← Back to Home</a>
+        </div>
+
+        <section class="villas">
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" alt="Azure Tide Villa">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Azure Tide Villa</h2>
+                    <p class="villa-price">₹7,500/day</p>
+                    <p class="villa-description">Stunning beachfront villa with azure waters, pristine sands, and exclusive beach access. Perfect for a tropical escape.</p>
+                    <a href="/book?villa=Azure Tide Villa" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="The Ocean Crest">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">The Ocean Crest</h2>
+                    <p class="villa-price">₹8,000/day</p>
+                    <p class="villa-description">Luxurious oceanfront retreat with panoramic sea views, modern amenities, and private beach. Experience ultimate beach living.</p>
+                    <a href="/book?villa=The Ocean Crest" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1" alt="Sapphire Shores Villa">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Sapphire Shores Villa</h2>
+                    <p class="villa-price">₹7,000/day</p>
+                    <p class="villa-description">Elegant beachside villa with sapphire-blue accents, spacious terraces, and direct beach access. Your beach paradise awaits.</p>
+                    <a href="/book?villa=Sapphire Shores Villa" class="btn">Book Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

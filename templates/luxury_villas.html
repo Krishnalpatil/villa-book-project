@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Villas - VillaBook</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .logout-btn, .bookings-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover, .bookings-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Villa<span>Book</span></div>
+            <div class="user-section">
+                <span class="user-name">Welcome, {{ current_user.username }}!</span>
+                <a href="/my_bookings" class="bookings-btn">My Bookings</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>🏡 Luxury Villas Collection</h1>
+            <p>Discover our exclusive collection of premium luxury villas</p>
+        </section>
+
+        <div style="max-width: 1200px; margin: 0 auto; padding: 2rem;">
+            <a href="/index" class="back-btn">← Back to Home</a>
+        </div>
+
+        <section class="villas">
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" alt="Verdant Crest Villas">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Verdant Crest Villas</h2>
+                    <p class="villa-price">₹5,500/day</p>
+                    <p class="villa-description">Lush green surroundings with premium amenities, spacious rooms, and stunning architecture. Perfect for a serene luxury experience.</p>
+                    <a href="/book?villa=Verdant Crest Villas" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="Azure Grove Residences">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Azure Grove Residences</h2>
+                    <p class="villa-price">₹6,000/day</p>
+                    <p class="villa-description">Elegant blue-themed luxury villa with modern design, elegant interiors, and world-class amenities for discerning guests.</p>
+                    <a href="/book?villa=Azure Grove Residences" class="btn">Book Now</a>
+                </div>
+            </div>
+
+            <div class="villa-card">
+                <div class="villa-image">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.2W07qPdTnZdHlcKugIsTjgHaE6?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Silverleaf Retreat">
+                </div>
+                <div class="villa-content">
+                    <h2 class="villa-title">Silverleaf Retreat</h2>
+                    <p class="villa-price">₹5,000/day</p>
+                    <p class="villa-description">Contemporary luxury villa with silver-accented interiors, cutting-edge facilities, and breathtaking views for ultimate comfort.</p>
+                    <a href="/book?villa=Silverleaf Retreat" class="btn">Book Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

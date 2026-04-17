@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Villa - VillaBook</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .logout-btn, .bookings-btn {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .logout-btn:hover, .bookings-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">Villa<span>Book</span></div>
+            <div class="user-section">
+                <span class="user-name">Welcome, {{ current_user.username }}!</span>
+                <a href="/my_bookings" class="bookings-btn">My Bookings</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="booking-container">
+            <a href="/index" class="back-btn">← Back to Home</a>
+
+            <form class="booking-form" method="POST">
+                <h1>Book Your Dream Villa</h1>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="villa">Select Villa</label>
+                    <select id="villa" name="villa" required>
+                        <option value="">Choose a villa</option>
+                        <optgroup label="Luxury Villas">
+                            <option value="Verdant Crest Villas">Verdant Crest Villas - ₹5,500/day</option>
+                            <option value="Azure Grove Residences">Azure Grove Residences - ₹6,000/day</option>
+                            <option value="Silverleaf Retreat">Silverleaf Retreat - ₹5,000/day</option>
+                        </optgroup>
+                        <optgroup label="Beach Villas">
+                            <option value="Azure Tide Villa">Azure Tide Villa - ₹7,500/day</option>
+                            <option value="The Ocean Crest">The Ocean Crest - ₹8,000/day</option>
+                            <option value="Sapphire Shores Villa">Sapphire Shores Villa - ₹7,000/day</option>
+                        </optgroup>
+                        <optgroup label="Mountain Villas">
+                            <option value="Pinecrest Villa">Pinecrest Villa - ₹5,500/day</option>
+                            <option value="Whispering Pines Retreat">Whispering Pines Retreat - ₹6,500/day</option>
+                            <option value="Cedar Valley Villa">Cedar Valley Villa - ₹6,000/day</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Check-in Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="checkout_date">Check-out Date</label>
+                    <input type="date" id="checkout_date" name="checkout_date" required>
+                </div>
+
+                <button type="submit" class="btn">Confirm Booking</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Auto-select villa from URL parameter
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const villaParam = urlParams.get('villa');
+            
+            if (villaParam) {
+                document.getElementById('villa').value = villaParam;
+            }
+        });
+
+        // Simple date validation
+        document.querySelector('.booking-form').addEventListener('submit', function(e) {
+            const checkInDate = new Date(document.getElementById('date').value);
+            const checkOutDate = new Date(document.getElementById('checkout_date').value);
+
+            if (checkOutDate <= checkInDate) {
+                alert('Check-out date must be after check-in date.');
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
